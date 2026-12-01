@@ -84,7 +84,34 @@ document.addEventListener("DOMContentLoaded", () => {
 // =====================
 // CONFIG
 // =====================
-const URL = "https://opensheet.elk.sh/1YqfkHm8i9rY975plixaz_cBW9H2k5SDCIuLXrAP9CtE/Hoja%201";
+const URL = "https://docs.google.com/spreadsheets/d/1YqfkHm8i9rY975plixaz_cBW9H2k5SDCIuLXrAP9CtE/gviz/tq?tqx=out:json&headers=1&sheet=Hoja%201";
+
+// Google Sheets permite leer planillas públicas mediante un callback.
+function leerPlanillaProductos() {
+  return new Promise((resolve, reject) => {
+    const callback = "legendarioProductos_" + Date.now() + "_" + Math.random().toString(36).slice(2);
+    const script = document.createElement("script");
+    const cleanup = () => {
+      clearTimeout(timeout);
+      delete window[callback];
+      script.remove();
+    };
+    const timeout = setTimeout(() => {
+      cleanup();
+      reject(new Error("La planilla tardó demasiado en responder."));
+    }, 15000);
+    window[callback] = response => {
+      cleanup();
+      resolve(response);
+    };
+    script.onerror = () => {
+      cleanup();
+      reject(new Error("No se pudo acceder a la planilla."));
+    };
+    script.src = URL.replace("tqx=out:json", "tqx=" + encodeURIComponent("out:json;responseHandler:" + callback));
+    document.head.appendChild(script);
+  });
+}
 
 // =====================
 // CARGAR PRODUCTOS
@@ -97,13 +124,24 @@ async function cargarProductos() {
   if (!container) return;
 
   try {
-    const res = await fetch(URL);
-    const data = await res.json();
+    const response = await leerPlanillaProductos();
+    const table = response.table;
+    if (response.status !== "ok" || !Array.isArray(table?.cols) || !Array.isArray(table?.rows)) {
+      throw new Error("No se pudieron leer los productos.");
+    }
+    const headers = table.cols.map(column => column.label.trim());
+    if (!["Nombre", "Precio", "Imagen1"].every(header => headers.includes(header))) {
+      throw new Error("Faltan columnas del catálogo en la planilla.");
+    }
+    const data = table.rows.map(row => Object.fromEntries(
+      headers.map((header, index) => [header, String(row.c[index]?.v ?? "").trim()])
+    ));
 
     container.innerHTML = "";
 
     data.forEach((p, index) => {
 
+  if (!p.Nombre) return;
   p.ID = index; // 🔥 genera ID único
 
       const imagenes = [
@@ -206,6 +244,10 @@ filtrarProductos(); // 🔥 llamamos a la función de filtrado después de carga
 
   } catch (error) {
     console.error("Error cargando productos:", error);
+    const message = document.createElement("p");
+    message.setAttribute("role", "alert");
+    message.textContent = "No pudimos cargar los productos. Intentá nuevamente en unos momentos.";
+    container.replaceChildren(message);
   }
 }
 
