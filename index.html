@@ -1025,90 +1025,61 @@ footer{
 
 }
 
-/* ==================================
-   PAPELITOS ARGENTINA
-================================== */
+/* Navidad alegre */
+.topbar { background: #a91d32; }
 
-.argentina-confetti{
-  position:fixed;
-  inset:0;
-  overflow:hidden;
-  pointer-events:none;
-  z-index:5;
+.christmas-gold {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 1;
 }
-
-.confetti-piece{
-  position:absolute;
-  top:-20px;
-  width:7px;
-  height:18px;
-  border-radius:2px;
-  animation-name:argentinaFall;
-  animation-timing-function:linear;
-  animation-iteration-count:infinite;
+.christmas-gold-piece {
+  position: absolute;
+  top: -25px;
+  width: var(--size);
+  height: var(--size);
+  background: var(--festive-color, #edc969);
+  clip-path: polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%);
+  animation: gold-float var(--duration) linear infinite;
+  animation-delay: var(--delay);
 }
-
-@keyframes argentinaFall{
-
-  0%{
-    transform:
-    translateY(-50px)
-    translateX(0)
-    rotate(0deg);
-  }
-
-  100%{
-    transform:
-    translateY(110vh)
-    translateX(120px)
-    rotate(720deg);
-  }
-
+.christmas-gold-piece:nth-child(3n) {
+  clip-path: polygon(50% 0%, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0% 50%, 38% 38%);
 }
-
-/* =====================
-   EFECTO SELECCION ARGENTINA
-===================== */
-
-.hero h1{
-  animation: argentinaGlow 3s ease-in-out infinite;
+.christmas-gold-piece:nth-child(5n) {
+  clip-path: none;
+  width: 4px;
+  height: 10px;
+  border-radius: 1px;
 }
-
-@keyframes argentinaGlow{
-
-  0%{
-    text-shadow:
-      0 0 8px rgba(255,255,255,.4),
-      0 0 20px rgba(255,255,255,.3);
-  }
-
-  25%{
-    text-shadow:
-      0 0 15px rgba(117,170,219,.8),
-      0 0 35px rgba(117,170,219,.6),
-      0 0 55px rgba(117,170,219,.4);
-  }
-
-  50%{
-    text-shadow:
-      0 0 20px rgba(255,255,255,.9),
-      0 0 40px rgba(255,255,255,.7),
-      0 0 65px rgba(255,255,255,.5);
-  }
-
-  75%{
-    text-shadow:
-      0 0 15px rgba(117,170,219,.8),
-      0 0 35px rgba(117,170,219,.6),
-      0 0 55px rgba(117,170,219,.4);
-  }
-
-  100%{
-    text-shadow:
-      0 0 8px rgba(255,255,255,.4),
-      0 0 20px rgba(255,255,255,.3);
-  }
-
+ .christmas-gold-piece.christmas-mini {
+  width: 26px;
+  height: 28px;
+  font-family: "Segoe UI Emoji", "Apple Color Emoji", sans-serif;
+  font-size: 23px;
+  line-height: 28px;
+  text-align: center;
+  background: transparent;
+  clip-path: none;
+  animation-name: festive-float;
+}
+@keyframes festive-float {
+  0% { transform: translate3d(0, -35px, 0) rotate(-12deg); opacity: 0; }
+  12%, 85% { opacity: .95; }
+  50% { transform: translate3d(-18px, 52vh, 0) rotate(12deg); opacity: .95; }
+  100% { transform: translate3d(24px, 110vh, 0) rotate(-12deg); opacity: 0; }
+}
+@keyframes gold-float {
+  0% { transform: translate3d(0, -25px, 0) rotate(0deg); opacity: 0; }
+  12% { opacity: .85; }
+  50% { transform: translate3d(-24px, 52vh, 0) rotate(130deg); opacity: .55; }
+  85% { opacity: .85; }
+  100% { transform: translate3d(30px, 110vh, 0) rotate(260deg); opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .christmas-gold { display: none; }
 }
 #search-btn {
   background: transparent;
@@ -1154,8 +1125,9 @@ footer{
   <i class="fas fa-search"></i>
 </button>
 
-   <a href="./carrito.html" class="cart">
+   <a href="./carrito.html" class="cart" aria-label="Ver carrito">
                 <i class="fas fa-shopping-cart"></i>
+   </a>
 
 </div>
 
@@ -1460,7 +1432,8 @@ footer{
     </div>
 
   </footer>
-  <div class="argentina-confetti"></div>
+
+  <div class="christmas-gold" aria-hidden="true"></div>
   <script>
 
 // 🔍 abrir buscador
@@ -1523,44 +1496,28 @@ setInterval(() => {
 
 }, 3000);
 
-// PAPELITOS ARGENTINA
-
-const container =
-document.querySelector(".argentina-confetti");
-
-const colores = [
-"#75AADB",
-"#ffffff",
-"#75AADB",
-"#ffffff"
-];
-
-for(let i=0;i<120;i++){
-
-  const papel =
-  document.createElement("div");
-
-  papel.classList.add("confetti-piece");
-
-  papel.style.left =
-  Math.random()*100 + "%";
-
-  papel.style.background =
-  colores[Math.floor(Math.random()*colores.length)];
-
-  papel.style.animationDuration =
-  (6 + Math.random()*8) + "s";
-
-  papel.style.animationDelay =
-  Math.random()*10 + "s";
-
-  papel.style.opacity =
-  0.5 + Math.random()*0.5;
-
-  container.appendChild(papel);
-
+// Estrellas, regalos y detalles navideños.
+const goldLayer = document.querySelector(".christmas-gold");
+if (goldLayer && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  const count = window.matchMedia("(max-width: 768px)").matches ? 64 : 120;
+  const ornaments = ["🎁", "🎄", "🍬", "🔔"];
+  const festiveColors = ["#f5d379", "#f5d379", "#ef5560", "#54bb80", "#fff0bd"];
+  for (let i = 0; i < count; i++) {
+    const star = document.createElement("span");
+    star.className = "christmas-gold-piece";
+    star.style.setProperty("--festive-color", festiveColors[i % festiveColors.length]);
+    if (i % 5 === 0) {
+      star.classList.add("christmas-mini");
+      star.textContent = ornaments[(i / 5) % ornaments.length];
+    }
+    star.style.left = ((i + Math.random()) / count * 100) + "%";
+    star.style.setProperty("--size", (5 + Math.random() * 7) + "px");
+    const duration = 14 + Math.random() * 12;
+    star.style.setProperty("--duration", duration + "s");
+    star.style.setProperty("--delay", (-Math.random() * duration) + "s");
+    goldLayer.appendChild(star);
+  }
 }
-
 </script>
 <a 
   href="https://wa.me/5491150620235"
