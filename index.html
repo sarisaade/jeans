@@ -1054,21 +1054,31 @@ footer{
   height: 10px;
   border-radius: 1px;
 }
- .christmas-gold-piece.christmas-mini {
-  width: 26px;
-  height: 28px;
+.christmas-gold-piece.christmas-mini {
+  --ornament-opacity: .55;
+  width: 20px;
+  height: 22px;
   font-family: "Segoe UI Emoji", "Apple Color Emoji", sans-serif;
-  font-size: 23px;
-  line-height: 28px;
+  font-size: 16px;
+  line-height: 22px;
   text-align: center;
   background: transparent;
   clip-path: none;
   animation-name: festive-float;
 }
+@media (max-width: 768px) {
+  .christmas-gold-piece.christmas-mini {
+    --ornament-opacity: .38;
+    width: 14px;
+    height: 16px;
+    font-size: 11px;
+    line-height: 16px;
+  }
+}
 @keyframes festive-float {
   0% { transform: translate3d(0, -35px, 0) rotate(-12deg); opacity: 0; }
-  12%, 85% { opacity: .95; }
-  50% { transform: translate3d(-18px, 52vh, 0) rotate(12deg); opacity: .95; }
+  12%, 85% { opacity: var(--ornament-opacity); }
+  50% { transform: translate3d(-18px, 52vh, 0) rotate(12deg); opacity: var(--ornament-opacity); }
   100% { transform: translate3d(24px, 110vh, 0) rotate(-12deg); opacity: 0; }
 }
 @keyframes gold-float {
@@ -1236,11 +1246,11 @@ footer{
 
    <div class="gift-slider">
 
-  <img src="./medio cierre gris.png" class="gift-slide active" alt="Sweater medio cierre gris para hombre">
+  <img src="./modelo-bermuda-pose-relajada.png"class="gift-slide active" alt="bermuda con remera negra para hombre">
 
   <img src="./blue-jeans-fabric-details.jpg" class="gift-slide" alt="Jean clásico azul para hombre">
 
-  <img src="./ChatGPT Image 27 abr 2026, 09_30_34.png" class="gift-slide" alt="Colección de jeans y sweaters para hombre">
+  <img src="./Hombre elegante en loft industrial cálido.png" class="gift-slide" alt="Colección de jeans y sweaters para hombre">
 
 </div>
 
